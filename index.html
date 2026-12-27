@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HQS - Hybrid Quantum Service</title>
+   <link rel="icon" type="image/x-icon" href="/log.png">
+  <meta name="description" content="HQS explores hybrid quantum-classical computing, quantum-ready digital infrastructure and blockchain security for the quantum era.">
+  <meta name="keywords" content="HQS, hybrid quantum computing, blockchain security, post-quantum cryptography, quantum cloud">
+  <meta name="theme-color" content="#050505">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #050505;
+      --purple-dark: #16052d;
+      --purple: #8b2cff;
+      --violet: #b65cff;
+      --silver: #d8d8e0;
+      --white: #ffffff;
+      --muted: #a7a4b3;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(216, 216, 224, 0.14);
+      --glow: 0 0 45px rgba(139, 44, 255, 0.35);
+      --radius: 24px;
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      overflow-x: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(139, 44, 255, 0.12), transparent 28%),
+        radial-gradient(circle at 10% 55%, rgba(182, 92, 255, 0.07), transparent 30%),
+        var(--black);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 52px 52px;
+      content: "";
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 110px 0;
+    }
+
+    .section-sm {
+      padding: 75px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--violet);
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 1px;
+      background: var(--violet);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.06;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      letter-spacing: -.055em;
+    }
+
+    h2 {
+      max-width: 900px;
+      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+      letter-spacing: -.045em;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, #fff 15%, var(--violet) 65%, var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin-top: 22px;
+      color: var(--silver);
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .section-heading {
+      margin-bottom: 55px;
+    }
+
+    .section-heading p {
+      max-width: 820px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--purple), var(--violet));
+      box-shadow: 0 12px 35px rgba(139, 44, 255, .28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, .045);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover {
+      border-color: rgba(182, 92, 255, .65);
+      box-shadow: var(--glow);
+      transform: translateY(-3px);
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      left: 0;
+      border-bottom: 1px solid transparent;
+      transition: .25s ease;
+    }
+
+    .site-header.scrolled {
+      border-color: var(--border);
+      background: rgba(5, 5, 5, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 82px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(182, 92, 255, .65);
+      border-radius: 12px;
+      color: var(--violet);
+      background: rgba(139, 44, 255, .12);
+      box-shadow: inset 0 0 18px rgba(139, 44, 255, .2);
+    }
+
+  
+       
+    .brand-logo {
+      width: 149px;
+      height: 149px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .nav-links a {
+      color: var(--silver);
+      font-size: .85rem;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--violet);
+    }
+
+    .nav-cta {
+      padding: 10px 17px;
+      border: 1px solid rgba(182, 92, 255, .45);
+      border-radius: 999px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      margin: 6px;
+      background: white;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      padding: 145px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-description {
+      max-width: 750px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 550px;
+      perspective: 1000px;
+    }
+
+    .quantum-core {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(182, 92, 255, .75);
+      border-radius: 32px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.18), transparent 32%),
+        linear-gradient(145deg, #25094b, #09020f);
+      box-shadow:
+        0 0 35px rgba(182,92,255,.45),
+        0 0 120px rgba(139,44,255,.25),
+        inset 0 0 35px rgba(182,92,255,.18);
+      transform: rotateX(58deg) rotateZ(45deg);
+    }
+
+    .quantum-core::before,
+    .quantum-core::after {
+      position: absolute;
+      border-radius: 22px;
+      content: "";
+      inset: 24px;
+    }
+
+    .quantum-core::before {
+      border: 1px solid rgba(255,255,255,.32);
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 12px,
+        rgba(182,92,255,.2) 12px 13px
+      );
+    }
+
+    .quantum-core::after {
+      inset: 68px;
+      background: var(--violet);
+      box-shadow: 0 0 35px var(--purple);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 390px;
+      height: 155px;
+      border: 1px solid rgba(182,92,255,.55);
+      border-radius: 50%;
+      animation: orbit 9s linear infinite;
+    }
+
+    .orbit::after {
+      position: absolute;
+      top: 50%;
+      left: -5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 18px var(--violet);
+      content: "";
+    }
+
+    .orbit:nth-child(2) {
+      transform: rotate(60deg);
+      animation-duration: 12s;
+    }
+
+    .orbit:nth-child(3) {
+      transform: rotate(-60deg);
+      animation-duration: 15s;
+    }
+
+    .core-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(139,44,255,.15);
+      filter: blur(65px);
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      margin-top: 65px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--border);
+    }
+
+    .stat {
+      padding: 25px;
+      background: rgba(8, 5, 12, .94);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--violet);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .grid-3,
+    .grid-4,
+    .grid-6 {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-6 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.022));
+      transition: .3s ease;
+    }
+
+    .card::before {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(139, 44, 255, .12);
+      filter: blur(25px);
+      content: "";
+    }
+
+    .card:hover {
+      border-color: rgba(182,92,255,.48);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      transform: translateY(-6px);
+    }
+
+    .number {
+      display: inline-block;
+      margin-bottom: 48px;
+      color: var(--violet);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .card p {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .card ul {
+      margin-top: 15px;
+    }
+
+    .card li {
+      position: relative;
+      margin: 8px 0;
+      padding-left: 18px;
+      color: var(--silver);
+    }
+
+    .card li::before {
+      position: absolute;
+      top: .72em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+      content: "";
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: start;
+      gap: 70px;
+    }
+
+    .sticky-heading {
+      position: sticky;
+      top: 120px;
+    }
+
+    .feature-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 22px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature .number {
+      margin: 3px 0 0;
+    }
+
+    .feature p {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .comparison .card:last-child {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: linear-gradient(120deg, rgba(139,44,255,.18), rgba(182,92,255,.06));
+    }
+
+    .comparison h3 {
+      margin-bottom: 22px;
+      color: var(--violet);
+      font-size: 1.5rem;
+    }
+
+    .roadmap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .roadmap::before {
+      position: absolute;
+      z-index: -1;
+      top: 20px;
+      right: 6%;
+      left: 6%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      content: "";
+    }
+
+    .phase {
+      padding-top: 45px;
+    }
+
+    .phase::before {
+      position: absolute;
+      top: 14px;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--black);
+      border-radius: 50%;
+      background: var(--violet);
+      box-shadow: 0 0 18px var(--violet);
+      content: "";
+    }
+
+    .phase small {
+      color: var(--violet);
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .phase h3 {
+      margin: 14px 0;
+    }
+
+    .phase p {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .statement {
+      padding: 90px 45px;
+      border: 1px solid rgba(182,92,255,.24);
+      border-radius: 34px;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(139,44,255,.2), transparent 55%),
+        rgba(255,255,255,.025);
+    }
+
+    .statement h2 {
+      margin-inline: auto;
+    }
+
+    .statement p {
+      max-width: 760px;
+      margin: 25px auto 0;
+      color: var(--silver);
+    }
+
+    .statement .btns {
+      justify-content: center;
+    }
+
+    .highlight {
+      margin-top: 45px;
+      color: var(--white);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+    }
+
+    .contact-note {
+      margin-top: 25px;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--silver);
+      transition: .2s ease;
+    }
+
+    .social-links a:hover {
+      border-color: var(--violet);
+      color: white;
+      background: rgba(139,44,255,.12);
+    }
+
+    .contact-form {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.035);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--silver);
+      font-size: .85rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      outline: none;
+      color: white;
+      background: rgba(0,0,0,.35);
+      transition: .2s ease;
+    }
+
+    input {
+      height: 52px;
+      padding: 0 15px;
+    }
+
+    textarea {
+      min-height: 145px;
+      padding: 15px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139,44,255,.12);
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin-top: 14px;
+      color: var(--violet);
+      font-size: .9rem;
+    }
+
+    footer {
+      padding: 60px 0 25px;
+      border-top: 1px solid var(--border);
+      background: #030303;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 50px;
+    }
+
+    .footer-brand p {
+      max-width: 380px;
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+    .footer-title {
+      margin-bottom: 17px;
+      color: var(--violet);
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      display: block;
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .copyright {
+      margin-top: 45px;
+      padding-top: 23px;
+      border-top: 1px solid var(--border);
+      color: #75727e;
+      font-size: .86rem;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 1050px) {
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        align-items: stretch;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: rgba(5,5,5,.97);
+        flex-direction: column;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-grid,
+      .split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .roadmap {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .roadmap::before,
+      .phase::before {
+        display: none;
+      }
+
+      .phase {
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+      }
+
+      .sticky-heading {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+        transform: scale(.8);
+      }
+
+      .grid-3,
+      .grid-4,
+      .grid-6,
+      .comparison,
+      .roadmap,
+      .footer-grid,
+      .form-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison .card:last-child,
+      .field.full {
+        grid-column: auto;
+      }
+
+      .statement {
+        padding: 65px 22px;
+      }
+
+      .feature {
+        grid-template-columns: 48px 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="HQS home">
+        <!-- Replace this temporary mark with your existing HQS logo -->
+       <img src="./log.png" alt="HQS logo" class="brand-logo">
+       
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About HQS</a>
+        <a href="#technology">Technology</a>
+        <a href="#blockchain">Quantum & Blockchain</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#impact">Global Impact</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+        <a href="#technology" class="nav-cta">Explore HQS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Hybrid Quantum Service</span>
+            <h1>THE NEXT ERA OF <span class="gradient-text">COMPUTING</span> STARTS HERE.</h1>
+            <p class="lead">Where Classical Intelligence Meets Quantum Possibilities.</p>
+            <p class="hero-description">
+              HQS represents the evolution of computing through the integration of classical
+              infrastructure and quantum processing capabilities. By combining CPUs, GPUs,
+              high-performance computing and quantum processing units, HQS envisions a connected
+              ecosystem for complex optimization, advanced computation and next-generation
+              digital security.
+            </p>
+            <p class="lead"><strong>We believe the future isn't classical or quantum. It's hybrid.</strong></p>
+
+            <div class="btns">
+              <a class="btn btn-primary" href="#technology">Explore Our Technology</a>
+              <a class="btn btn-secondary" href="#future">Discover the Future</a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="Animated hybrid quantum processor visualization">
+            <div class="core-glow"></div>
+            <div class="orbit"></div>
+            <div class="orbit"></div>
+            <div class="orbit"></div>
+            <div class="quantum-core"></div>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat">
+            <strong>CLASSICAL</strong>
+            <span class="muted">Data, control and workflow intelligence</span>
+          </div>
+          <div class="stat">
+            <strong>QUANTUM</strong>
+            <span class="muted">Specialized computation and exploration</span>
+          </div>
+          <div class="stat">
+            <strong>HYBRID</strong>
+            <span class="muted">Coordinated architecture for the future</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">About HQS</span>
+          <h2>REDEFINING THE FUTURE OF COMPUTING.</h2>
+          <p class="lead">A New Architecture for a New Digital Era.</p>
+          <p>
+            Hybrid Quantum Service is built around the idea that the next generation of computing
+            will emerge through collaboration between classical and quantum technologies. HQS
+            focuses on the possibilities created when these technologies operate together within
+            a unified computing architecture.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="number">01</span>
+            <h3>Hybrid Intelligence</h3>
+            <p>Combining classical computing power with quantum processing capabilities.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">02</span>
+            <h3>Quantum-Ready Security</h3>
+            <p>Preparing digital infrastructure for the evolving cryptographic landscape.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">03</span>
+            <h3>Global Innovation</h3>
+            <p>Exploring applications across finance, logistics, healthcare and technology.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Our Technology</span>
+          <h2>ONE ECOSYSTEM. TWO COMPUTING WORLDS.</h2>
+          <p>
+            The future requires more than processing power. It requires intelligent coordination
+            between different computational architectures. HQS explores a framework connecting
+            classical infrastructure with quantum processing systems.
+          </p>
+        </div>
+
+        <div class="grid-6">
+          <article class="card reveal">
+            <span class="number">01</span>
+            <h3>Classical Computing</h3>
+            <p>CPUs and GPUs manage data preparation, application logic and computational operations.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">02</span>
+            <h3>Quantum Processing</h3>
+            <p>QPUs offer specialized approaches for selected optimization, probability and simulation problems.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">03</span>
+            <h3>High-Performance Computing</h3>
+            <p>HPC clusters provide scalable resources for complex workloads and large-scale data operations.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">04</span>
+            <h3>Hybrid Integration</h3>
+            <p>Coordinated architecture enables classical and quantum resources to support connected workflows.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">05</span>
+            <h3>Quantum-Ready Cryptography</h3>
+            <p>Post-quantum technologies prepare infrastructure for emerging quantum-related security risks.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">06</span>
+            <h3>Cloud-Based Computing</h3>
+            <p>Hybrid cloud architectures can expand access without requiring every organization to own quantum hardware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="future">
+      <div class="container split">
+        <div class="sticky-heading reveal">
+          <span class="eyebrow">Future Computing</span>
+          <h2>BEYOND TODAY'S COMPUTING LIMITS.</h2>
+          <p class="lead">The evolution of hybrid computing is only beginning.</p>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature reveal">
+            <span class="number">01</span>
+            <div>
+              <h3>Integrated Real-Time Computing</h3>
+              <p>Exploring tightly integrated workflows where classical processors coordinate quantum operations and manage execution.</p>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="number">02</span>
+            <div>
+              <h3>Distributed Hybrid Quantum Clouds</h3>
+              <p>An interconnected ecosystem where AI models, HPC clusters and multiple quantum processors collaborate through cloud infrastructure.</p>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="number">03</span>
+            <div>
+              <h3>Quantum-Safe Digital Infrastructure</h3>
+              <p>Exploring hybrid cryptographic migration using established systems and post-quantum standards such as ML-KEM and ML-DSA.</p>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="number">04</span>
+            <div>
+              <h3>Commercial Hybrid Applications</h3>
+              <p>Investigating optimization, chemistry, logistics, telecommunications and complex industrial problems without overstating current capabilities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blockchain">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Quantum & Blockchain</span>
+          <h2>BLOCKCHAIN SECURITY FOR THE QUANTUM ERA.</h2>
+          <p class="lead">Digital assets need to evolve alongside computing technology.</p>
+          <p>
+            HQS explores quantum-aware blockchain infrastructure and post-quantum security
+            migration. Future large-scale fault-tolerant quantum computers could challenge
+            cryptographic foundations used by some existing networks.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card reveal">
+            <span class="number">01</span>
+            <h3>Quantum-Resistant Cryptography</h3>
+            <p>Exploring cryptographic approaches designed for resilience against classical and quantum attacks.</p>
+            <ul>
+              <li>ML-KEM</li>
+              <li>ML-DSA</li>
+              <li>Hybrid cryptographic systems</li>
+              <li>Quantum-resistant digital signatures</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">02</span>
+            <h3>Hybrid PQC Wallets & Ledgers</h3>
+            <p>Researching architectures that combine traditional and post-quantum signatures during cryptographic migration.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">03</span>
+            <h3>Quantum-Enhanced Network Security</h3>
+            <p>Exploring QKD and quantum networking for specialized secure communication environments.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">04</span>
+            <h3>Quantum-Safe DeFi</h3>
+            <p>Exploring decentralized systems designed around cryptographic resilience and future-ready asset infrastructure.</p>
+          </article>
+        </div>
+
+        <p class="highlight reveal">THE FUTURE OF DIGITAL ASSETS DEPENDS ON THE SECURITY WE BUILD TODAY.</p>
+      </div>
+    </section>
+
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Global Industry Solutions</span>
+          <h2>QUANTUM POSSIBILITIES. REAL-WORLD OPPORTUNITIES.</h2>
+          <p>
+            Hybrid quantum-classical computing could create opportunities across industries by
+            combining established computational infrastructure with emerging technologies.
+          </p>
+        </div>
+
+        <div class="grid-6">
+          <article class="card reveal">
+            <span class="number">01</span>
+            <h3>Financial Services & Banking</h3>
+            <p>Portfolio optimization, risk modelling, derivatives pricing and complex simulations.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">02</span>
+            <h3>Supply Chain & Logistics</h3>
+            <p>Advanced routing, scheduling, resource allocation and transportation optimization.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">03</span>
+            <h3>Healthcare & Pharmaceuticals</h3>
+            <p>Molecular simulation, drug discovery and complex biological modelling research.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">04</span>
+            <h3>Energy & Advanced Materials</h3>
+            <p>Battery chemistry, material discovery, energy optimization and carbon capture research.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">05</span>
+            <h3>Telecommunications</h3>
+            <p>Network optimization, resource allocation and complex connectivity management.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="number">06</span>
+            <h3>Cybersecurity & Digital Finance</h3>
+            <p>Preparing wallets and distributed systems for the post-quantum cryptographic landscape.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hybrid">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Why Hybrid Computing Matters</span>
+          <h2>THE POWER OF TWO COMPUTING WORLDS.</h2>
+        </div>
+
+        <div class="comparison">
+          <article class="card reveal">
+            <h3>CLASSICAL COMPUTING</h3>
+            <ul>
+              <li>Reliable data processing</li>
+              <li>Application and workflow management</li>
+              <li>CPU and GPU infrastructure</li>
+              <li>Established computing ecosystems</li>
+              <li>Classical cryptographic operations</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>QUANTUM COMPUTING</h3>
+            <ul>
+              <li>Quantum-state-based computation</li>
+              <li>Specialized optimization approaches</li>
+              <li>Complex probability exploration</li>
+              <li>Quantum simulation capabilities</li>
+              <li>New computational possibilities</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>HQS HYBRID VISION</h3>
+            <p>
+              Bringing both computational approaches together through coordinated architecture.
+              Neither technology needs to replace the other. Their strengths can complement each other.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="impact">
+      <div class="container statement reveal">
+        <span class="eyebrow">Global Market Opportunities</span>
+        <h2>BUILDING TECHNOLOGY FOR A CONNECTED WORLD.</h2>
+        <p>
+          HQS envisions an ecosystem contributing to advanced financial modelling, efficient
+          industrial optimization, quantum-ready security, accessible cloud infrastructure,
+          scientific research and future-ready digital finance.
+        </p>
+        <p class="highlight">INNOVATION HAS NO BORDERS. NEITHER SHOULD THE FUTURE OF COMPUTING.</p>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Our Roadmap</span>
+          <h2>THE JOURNEY TOWARDS A QUANTUM-READY FUTURE.</h2>
+          <p>
+            These are strategic development phases representing research and exploration, not
+            completed products or guaranteed launch dates.
+          </p>
+        </div>
+
+        <div class="roadmap">
+          <article class="phase reveal">
+            <small>PHASE 01</small>
+            <h3>Foundation</h3>
+            <p>Establishing the HQS vision, architecture and research direction.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>PHASE 02</small>
+            <h3>Hybrid Integration</h3>
+            <p>Exploring integration, optimization frameworks and cloud-based workflows.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>PHASE 03</small>
+            <h3>Quantum-Safe Ecosystem</h3>
+            <p>Investigating PQC, hybrid signatures and quantum-ready blockchain architecture.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>PHASE 04</small>
+            <h3>Global Expansion</h3>
+            <p>Exploring collaborations, research partnerships and distributed opportunities.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>PHASE 05</small>
+            <h3>The Quantum Future</h3>
+            <p>Advancing an interconnected ecosystem of computing, quantum technology and security.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container statement reveal">
+        <span class="eyebrow">Our Vision</span>
+        <h2>A FUTURE WITHOUT COMPUTATIONAL BOUNDARIES.</h2>
+        <p>
+          We envision a world where classical intelligence and quantum innovation work together
+          to unlock possibilities across financial systems, scientific discovery, blockchain
+          infrastructure and global industrial optimization.
+        </p>
+        <p class="highlight">THINK BEYOND CLASSICAL.<br>BUILD FOR THE QUANTUM ERA.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container statement reveal">
+        <span class="eyebrow">Connect With HQS</span>
+        <h2>THE FUTURE IS HYBRID. ARE YOU READY?</h2>
+        <p>
+          Discover the possibilities of hybrid quantum computing, quantum-ready digital
+          infrastructure and next-generation blockchain innovation.
+        </p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#contact">Connect With HQS</a>
+          <a class="btn btn-secondary" href="#about">Explore Our Vision</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>LET'S BUILD THE FUTURE TOGETHER.</h2>
+          <p class="contact-note">
+            Have a research idea, technology proposal, business enquiry or collaboration
+            opportunity? Connect with HQS and explore the possibilities of next-generation computing.
+          </p>
+
+          <div class="social-links">
+            <a href="https://x.com/Hqs_official" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a href="https://t.me/HQSofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="company">Company / Organization</label>
+              <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" required>
+            </div>
+
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <div class="field full">
+              <button class="btn btn-primary" type="submit">SEND MESSAGE</button>
+              <p class="form-status" id="formStatus" role="status"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-mark">H</span>
+            <span>HQS - HYBRID QUANTUM SERVICE</span>
+          </a>
+          <p>Powering the Future. Beyond Classical Limits.</p>
+        </div>
+
+        <div>
+          <p class="footer-title">Navigation</p>
+          <div class="footer-links">
+            <a href="#about">About HQS</a>
+            <a href="#technology">Technology</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#blockchain">Quantum & Blockchain</a>
+            <a href="#roadmap">Roadmap</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-title">Connect</p>
+          <div class="footer-links">
+            <a href="https://x.com/Hqs_official" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a href="https://t.me/HQSofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="#" aria-label="LinkedIn link will be added when available">LinkedIn - Coming Soon</a>
+            <a href="#" aria-label="YouTube link will be added when available">YouTube - Coming Soon</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 HQS - Hybrid Quantum Service. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      formStatus.textContent =
+        "Form interface is ready. Connect your email service or backend endpoint to receive messages.";
+    });
+  </script>
+</body>
+</html>
